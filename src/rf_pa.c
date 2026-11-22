@@ -312,6 +312,13 @@ void rf_pa_set_calibration(uint16_t mv)
     dac_ch2_write_mv(mv);
 }
 
+void rf_pa_set_rf_detector_target(float mv)
+{
+    rf_detector_target = mv;
+    g_cal_mv_baseline = mv;
+    g_calibration_override = false;
+}
+
 double rf_pa_get_detector_mv(void)
 {
     return rf_detector;

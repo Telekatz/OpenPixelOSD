@@ -605,6 +605,7 @@ void vtx_msp_push_calibration(uint8_t owner)
  *       rf_pa_manual_boost_set()'s doc comment in rf_pa.h. Also edge-
  *       triggered, against rf_pa_manual_boost_override_active() and
  *       rf_pa_boost_is_on().
+ *   [5-6] rf_detector_target_lo, rf_detector_target_hi
  * Both fields are omittable (data_size 3 or 4) for backward
  * compatibility -- a shorter payload simply leaves that piece of state
  * untouched rather than erroring. */
@@ -613,6 +614,7 @@ void vtx_msp_set_calibration(uint8_t owner, const uint8_t *payload, uint16_t dat
     static uint8_t counter = 49;
 
     if (!payload || data_size < 3) {
+        TRACE_INFO("Calibration malformed %i\n", data_size);
         return; // malformed
     }
     (void)owner;
@@ -663,6 +665,13 @@ void vtx_msp_set_calibration(uint8_t owner, const uint8_t *payload, uint16_t dat
                 TRACE_INFO("Manual PA boost %s\n", want_on ? "on" : "off");
             }
         }
+    }
+
+    if (data_size >= 7) {
+      float rf_detector_target = payload[5] + (uint16_t)(payload[6] << 8);
+      if (rf_detector_target) {
+        rf_pa_set_rf_detector_target(rf_detector_target);
+      }
     }
 
     vtx_msp_push_calibration(owner);

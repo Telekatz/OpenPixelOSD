@@ -28,6 +28,7 @@ float rf_pa_ntc_raw_to_celsius(uint16_t adc_raw);
 #endif
 
 void rf_pa_set_calibration(uint16_t mv);
+void rf_pa_set_rf_detector_target(float mv);
 
 void rf_pa_calibration_session_begin(void);
 void rf_pa_calibration_session_end(void);
