@@ -6,8 +6,6 @@
 #include <stdbool.h>
 #include <string.h>
 #include "eeprom.h"
-//#include "stm32g5xx_ll_flash.h"
-//#include "stm32g5xx_ll_cortex.h"
 #include "system.h"
 
 /* Konfiguration für Bank 2, letzte 4 Sektoren (Sektor 28..31) */
@@ -192,6 +190,10 @@ uint8_t flash_push(flashBlock_t* block) {
   }
 
   return 1;
+}
+
+hal_flash_handle_t* flash_handle() {
+  return &hflash;
 }
 
 void flash_init(void) {
